@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>PHƯỚC GO88 VIP - SPACING & HIDE BOWL</title>
+
+  <style>
+    :root { --gold: #ffd700; --gold-dark: #bf953f; }
+    * { 
+      margin: 0; padding: 0; box-sizing: border-box; 
+      font-family: 'Arial Black', sans-serif; 
+      user-select: none; -webkit-tap-highlight-color: transparent;
+      -webkit-font-smoothing: antialiased;
+    }
+    
+    html, body { 
+      width: 100%; height: 100%;
+      background: radial-gradient(circle, #4a0000 0%, #1a0000 100%); 
+      color: white; overflow: hidden; touch-action: none;
+    }
+
+    #rotate-warning { 
+      display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; 
+      background: #000; z-index: 9999; color: #ff0000;
+      flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 20px;
+    }
+    
+    @media screen and (orientation: portrait) { #rotate-warning { display: flex; } .container { display: none; } }
+
+    .container { 
+      width: 100vw; height: 100vh; 
+      display: flex; flex-direction: column; position: relative;
+      transform: scale(0.6); 
+      transform-origin: center;
+      margin: 0 auto;
+    }
+    
+    .top-bar { 
+        display: flex; justify-content: space-between; align-items: center; 
+        height: 10%; padding: 0 40px; 
+        margin-bottom: 120px; 
+    }
+    
+    .brand-name { font-size: 1.4rem; color: var(--gold); text-shadow: 0 0 10px rgba(255, 215, 0, 0.5); letter-spacing: 2px; }
+    .top-box { 
+      background: linear-gradient(135deg, #000, #222); 
+      width: 145px; height: 36px;
+      display: flex; justify-content: center; align-items: center;
+      border-radius: 10px; border: 1.5px solid var(--gold); 
+      color: var(--gold); font-size: 0.85rem; font-weight: bold;
+    }
+
+    .main-game { 
+        flex: 1; display: flex; justify-content: space-between; align-items: center; padding: 0 20px; 
+        margin-bottom: 150px; 
+    }
+    
+    .side { width: 30%; text-align: center; display: flex; flex-direction: column; align-items: center; }
+    
+    .side-name { font-size: 5rem; font-weight: 900; color: #ffffff; text-shadow: 0 6px 15px rgba(0,0,0,0.9); line-height: 1; margin-bottom: 12px; transition: 0.2s; }
+    @keyframes blink { 0% { opacity: 1; color: var(--gold); transform: scale(1.05); } 50% { opacity: 0.3; } 100% { opacity: 1; color: var(--gold); transform: scale(1.05); } }
+    .winner-blink { animation: blink 0.5s infinite; text-shadow: 0 0 30px var(--gold); }
+
+    .bet-amount-display { background: rgba(0,0,0,0.85); border: 1.5px solid var(--gold-dark); border-radius: 10px; padding: 5px; color: var(--gold); font-size: 0.85rem; width: 120px; text-align: center; margin-bottom: 6px; }
+    .bet-label { font-size: 1.1rem; color: var(--gold); cursor: pointer; padding: 4px 20px; border: 1px solid rgba(255, 215, 0, 0.4); border-radius: 10px; background: rgba(0,0,0,0.4); transition: 0.1s; }
+    .bet-label:active { transform: scale(0.92); }
+
+    .center-bowl { width: 40%; display: flex; flex-direction: column; align-items: center; position: relative; }
+    
+    .circle-area { 
+      width: 43.8vh; height: 43.8vh; border-radius: 50%; border: 3px solid rgba(255, 215, 0, 0.15); 
+      position: relative; display: flex; justify-content: center; align-items: center; 
+    }
+    .bowl { 
+      width: 100%; height: 100%; 
+      background: radial-gradient(circle at 35% 35%, #444, #000); 
+      border-radius: 50%; position: absolute; z-index: 10; cursor: grab; 
+      box-shadow: 0 15px 35px rgba(0,0,0,1);
+      will-change: transform;
+    }
+    
+    .timer-overlay { position: absolute; z-index: 20; font-size: 3.5rem; color: var(--gold); font-weight: bold; text-shadow: 0 0 20px #000; pointer-events: none; }
+
+    .dice-container { display: none; width: 85px; height: 85px; flex-wrap: wrap; justify-content: center; align-content: center; gap: 4px; z-index: 5; }
+    .dice { width: 30px; height: 30px; background: #fff; border-radius: 4px; position: relative; box-shadow: inset 0 0 4px #999; }
+    .dot { width: 6px; height: 6px; background: #cc0000; border-radius: 50%; position: absolute; }
+
+    .history-frame {
+      width: 60%; max-width: 470px; height: 32px;
+      background: transparent; border: 1px solid var(--gold-dark);
+      margin: 0 auto; border-radius: 16px;
+      display: flex; align-items: center; justify-content: center; gap: 6px;
+      z-index: 10;
+      margin-bottom: 50px; 
+    }
+    .cau-item { width: 27px; height: 27px; border-radius: 50%; flex-shrink: 0; box-shadow: 0 3px 5px rgba(0,0,0,0.6); }
+    .cau-tai { background: radial-gradient(circle at 30% 30%, #444, #000); border: 1px solid #222; }
+    .cau-xiu { background: radial-gradient(circle at 30% 30%, #fff, #bbb); border: 1px solid #ddd; }
+
+    .chip-container { 
+      display: flex; justify-content: center; gap: 12px; padding: 20px 0; align-items: center; height: 80px;
+      z-index: 11;
+    }
+    .chip { width: 50px; height: 50px; border-radius: 50%; display: flex; justify-content: center; align-items: center; font-size: 0.7rem; font-weight: bold; cursor: pointer; color: #fff; border: 2px solid rgba(255,255,255,0.2); background: radial-gradient(circle, #065f46 0%, #064e3b 100%); transition: 0.2s; }
+    .chip.selected { border: 2px solid var(--gold); transform: translateY(-12px) scale(1.1); box-shadow: 0 0 20px var(--gold); }
+    
+    #betStatus { margin-top: 15px; height: 40px; font-size: 2rem; text-align: center; font-weight: bold; text-shadow: 0 2px 8px #000; }
+  </style>
+</head>
+<body>
+
+  <div id="rotate-warning">
+    <div class="prohibit-icon" style="font-size: 80px; margin-bottom: 10px;">🚫</div>
+    <h2 style="letter-spacing: 2px; color: var(--gold);">XOAY NGANG ĐỂ CAI NGHIỆN</h2>
+    <p style="margin-top: 5px; color: #fff; opacity: 0.7; font-family: sans-serif; font-size: 0.9rem;">Hãy cẩn thận với mỗi lần đặt cược</p>
+  </div>
+
+  <div class="container">
+    <div class="top-bar">
+      <div class="top-box">💰 <span id="coin">0</span></div>
+      <div class="brand-name">PHƯỚC GO88 VIP</div>
+      <div class="top-box" style="cursor: pointer; background: linear-gradient(135deg, var(--gold), #bf953f); color: #000;" onclick="addMoney()">NẠP TIỀN</div>
+    </div>
+
+    <div class="main-game">
+      <div class="side">
+        <div class="side-name" id="name-TAI">TÀI</div>
+        <div class="bet-amount-display" id="redBet">0</div>
+        <div class="bet-label" onclick="confirmBet('TÀI')">CƯỢC</div>
+      </div>
+      
+      <div class="center-bowl">
+        <div class="circle-area">
+          <div class="timer-overlay" id="timerText">30</div>
+          <div class="bowl" id="bowl"></div>
+          <div class="dice-container" id="diceContainer">
+            <div style="display: flex; gap: 8px;"><div class="dice" id="d1"></div><div class="dice" id="d2"></div></div>
+            <div class="dice" id="d3" style="margin-top:4px;"></div>
+          </div>
+        </div>
+        <div id="betStatus"></div>
+      </div>
+
+      <div class="side">
+        <div class="side-name" id="name-XIU">XỈU</div>
+        <div class="bet-amount-display" id="greenBet">0</div>
+        <div class="bet-label" onclick="confirmBet('XỈU')">CƯỢC</div>
+      </div>
+    </div>
+
+    <div class="history-frame" id="cauList"></div>
+
+    <div class="chip-container">
+      <div class="chip" onclick="selectChip(10000, this)">10K</div>
+      <div class="chip" onclick="selectChip(50000, this)">50K</div>
+      <div class="chip" onclick="selectChip(100000, this)">100K</div>
+      <div class="chip" onclick="selectChip(500000, this)">500K</div>
+      <div class="chip" onclick="selectChip(1000000, this)">1M</div>
+      <div class="chip" style="background:#000; border-color:var(--gold)" onclick="selectChip('ALL', this)">ALL</div>
+    </div>
+  </div>
+
+  <script>
+    let coins = 0, selectedAmount = 0, countdown = 30;
+    let redTotal = 0, greenTotal = 0, isNanned = false, canOpen = false;
+    let currentResult = '', bowlX = 0, bowlY = 0, isDragging = false, startX, startY;
+    let currentDice = [1, 1, 1];
+    let historyData = [];
+
+    const format = (n) => n.toLocaleString();
+    const bowlEl = document.getElementById('bowl');
+
+    function selectChip(amt, el) {
+      if (countdown <= 3) return;
+      document.querySelectorAll('.chip').forEach(c => c.classList.remove('selected'));
+      el.classList.add('selected');
+      selectedAmount = amt;
+    }
+
+    function confirmBet(side) {
+      if (countdown <= 3 || selectedAmount === 0) return;
+      let amt = (selectedAmount === 'ALL') ? coins : selectedAmount;
+      if (amt <= 0 || amt > coins) return;
+      
+      coins -= amt;
+      if (side === 'TÀI') redTotal += amt; else greenTotal += amt;
+      
+      document.getElementById('coin').innerText = format(coins);
+      document.getElementById('redBet').innerText = format(redTotal);
+      document.getElementById('greenBet').innerText = format(greenTotal);
+
+      selectedAmount = 0;
+      document.querySelectorAll('.chip').forEach(c => c.classList.remove('selected'));
+    }
+
+    function startNewGame() {
+      // Hiện lại bát khi sang ván mới
+      bowlEl.style.display = 'block';
+      
+      document.getElementById('name-TAI').classList.remove('winner-blink');
+      document.getElementById('name-XIU').classList.remove('winner-blink');
+      
+      countdown = 30; canOpen = false; isNanned = false;
+      redTotal = 0; greenTotal = 0;
+      document.getElementById('redBet').innerText = '0';
+      document.getElementById('greenBet').innerText = '0';
+      document.getElementById('betStatus').innerText = '';
+      document.getElementById('diceContainer').style.display = 'none';
+      document.getElementById('timerText').style.display = 'block';
+      
+      bowlEl.style.transition = 'transform 0.6s cubic-bezier(0.23, 1, 0.32, 1)'; 
+      bowlEl.style.transform = 'translate(0,0)';
+      bowlX = 0; bowlY = 0;
+
+      currentDice = [Math.floor(Math.random()*6)+1, Math.floor(Math.random()*6)+1, Math.floor(Math.random()*6)+1];
+      let sum = currentDice[0] + currentDice[1] + currentDice[2];
+      currentResult = (sum >= 11) ? 'TÀI' : 'XỈU';
+      currentDice.forEach((val, i) => renderDice('d'+(i+1), val));
+
+      let timer = setInterval(() => {
+        if (countdown > 0) {
+          countdown--;
+          document.getElementById('timerText').innerText = countdown;
+        } else {
+          clearInterval(timer);
+          document.getElementById('timerText').style.display = 'none';
+          canOpen = true;
+          document.getElementById('diceContainer').style.display = 'flex';
+        }
+      }, 1000);
+    }
+
+    function renderDice(id, n) {
+      const el = document.getElementById(id); el.innerHTML = '';
+      const dots = { 1:[[40,40]], 2:[[15,15],[65,65]], 3:[[15,15],[40,40],[65,65]], 4:[[15,15],[65,15],[15,65],[65,65]], 5:[[15,15],[65,15],[40,40],[15,65],[65,65]], 6:[[15,15],[65,15],[15,40],[65,40],[15,65],[65,65]] };
+      dots[n].forEach(p => { 
+        let dot = document.createElement('div'); dot.className='dot'; 
+        dot.style.left=p[0]+'%'; dot.style.top=p[1]+'%'; el.appendChild(dot); 
+      });
+    }
+
+    function finishGame() {
+      if (isNanned) return; isNanned = true;
+      
+      // Biến mất bát sau khi kéo ra xem kết quả
+      setTimeout(() => {
+          bowlEl.style.display = 'none';
+      }, 200);
+
+      const winSideId = (currentResult === 'TÀI') ? 'name-TAI' : 'name-XIU';
+      document.getElementById(winSideId).classList.add('winner-blink');
+
+      historyData.push(currentResult);
+      if (historyData.length > 12) historyData.shift();
+      const listEl = document.getElementById('cauList');
+      listEl.innerHTML = '';
+      historyData.forEach(res => {
+        let item = document.createElement('div');
+        item.className = `cau-item ${res === 'TÀI' ? 'cau-tai' : 'cau-xiu'}`;
+        listEl.appendChild(item);
+      });
+
+      let isTriple = (currentDice[0] === currentDice[1] && currentDice[1] === currentDice[2]);
+      let multiplier = isTriple ? 3.0 : 1.95;
+      
+      let winAmount = (currentResult === 'TÀI') ? redTotal * multiplier : greenTotal * multiplier;
+      let lossAmount = (currentResult === 'TÀI') ? greenTotal : redTotal;
+      let statusEl = document.getElementById('betStatus');
+      
+      if (winAmount > 0) { 
+        coins += winAmount; 
+        statusEl.innerText = `+${format(Math.floor(winAmount))}`;
+        statusEl.style.color = "#ffd700";
+      } else if (lossAmount > 0) {
+        statusEl.innerText = `-${format(lossAmount)}`;
+        statusEl.style.color = "#ff4444";
+      }
+      
+      document.getElementById('coin').innerText = format(coins);
+      setTimeout(startNewGame, 4000);
+    }
+
+    const onStart = (e) => { if (!canOpen || isNanned) return; isDragging = true; bowlEl.style.transition = 'none'; let ev = e.touches ? e.touches[0] : e; startX = ev.clientX - bowlX; startY = ev.clientY - bowlY; };
+    const onMove = (e) => { if (!isDragging) return; let ev = e.touches ? e.touches[0] : e; bowlX = ev.clientX - startX; bowlY = ev.clientY - startY; requestAnimationFrame(() => { bowlEl.style.transform = `translate(${bowlX}px, ${bowlY}px) rotate(${bowlX/6}deg)`; }); };
+    const onEnd = () => {
+      if (!isDragging) return; isDragging = false;
+      if (Math.abs(bowlX) > 70 || Math.abs(bowlY) > 70) {
+        bowlEl.style.transition = 'transform 0.6s cubic-bezier(0.215, 0.61, 0.355, 1)'; 
+        bowlEl.style.transform = `translate(${bowlX*2.8}px, ${bowlY*2.8}px)`;
+        finishGame();
+      } else {
+        bowlEl.style.transition = 'transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275)'; 
+        bowlEl.style.transform = 'translate(0,0)'; bowlX = 0; bowlY = 0;
+      }
+    };
+
+    bowlEl.addEventListener('mousedown', onStart); window.addEventListener('mousemove', onMove); window.addEventListener('mouseup', onEnd);
+    bowlEl.addEventListener('touchstart', onStart, { passive: true }); window.addEventListener('touchmove', onMove, { passive: false }); window.addEventListener('touchend', onEnd);
+    
+    function addMoney() { 
+      let amount = prompt("Nhập số tiền muốn nạp:", "1000000");
+      if (amount != null && !isNaN(amount) && amount > 0) {
+        coins += parseInt(amount);
+        document.getElementById('coin').innerText = format(coins);
+      }
+    }
+    startNewGame();
+  </script>
+</body>
+</html>
